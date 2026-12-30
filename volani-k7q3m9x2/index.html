@@ -9,9 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-/* Jeden sloupec pro telefon. 24. 11. 2026 (Z: „udělej tu stránku přehlednější a lepší“): nahoře postup a filtry
-   „K volání / Znovu / Ano / Ne / Vše“, karta = jméno, ověření webu, velké tlačítko Zavolat, výsledek; hotové se sbalí.
-   Jméno do SMS a zápis pro Vlada schované v „Zápis a SMS“. Data, ukládání a synchronizace beze změny. */
+
 :root{
   --bg:#fff; --bg2:#f5f4f1; --ink:#161616; --ink2:#3b3a37; --mute:#6f6d68; --line:#e6e4df; --amber:#d9902a;
   --ok:#1f6b3a; --okbg:#e6f1e9; --err:#a3321c; --errbg:#f6e7e3; --wait:#7a5a12; --waitbg:#f8eedb;
@@ -115,7 +113,7 @@ ol.firmy{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .res button[aria-pressed="true"][data-v="nezveda"]{background:var(--ink2);border-color:var(--ink2);color:var(--bg)}
 .f input.po{width:100%;font:inherit;font-size:.92rem;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--ink)}
 .f .cas{font-size:.78rem;color:var(--mute);margin-top:-4px}
-/* hotové (ano / ne): sbalená karta, ťuknutím se rozbalí */
+
 .f.sbal{background:var(--bg2);gap:6px;padding:10px 14px;cursor:pointer}
 .f.sbal > :not(.h):not(.pnote){display:none}
 .f .pnote{display:none;font-size:.86rem;color:var(--ink2);padding-left:calc(2.2em + 10px)}
@@ -415,7 +413,6 @@ document.getElementById("filtry").addEventListener("click",function(e){
   filtr = b.dataset.f; try{localStorage.setItem("wl-volani-filtr",filtr)}catch(x){}
   kresli();
 });
-// the reply to a firm's „pošlete“ SMS: their consent, our link, signed by the caller (11. 11.); vy/vás malými (Z 16. 11.)
 function smsText(f){
   var j = document.getElementById("jmeno").value.trim();
   return "Dobrý den, posílám slíbenou ukázku vašeho webu: "+f.ukazka+"\nJe to jen ukázka, vzhled, barvy i texty se dají předělat podle vás."+(f.sekce==="skukazka"?"":" Když se bude líbit, hotový web máte do týdne.")+" Ozvu se, jak jsme se domluvili.\n"+j+", Whyte Lynx";
@@ -432,7 +429,6 @@ document.getElementById("firmy").addEventListener("click",function(e){
     if(f) kopirujText(smsText(f), "Zkopírováno, vlož to do odpovědi na jejich SMS");
     return;
   }
-  // „pošlete“ v nahraném hovoru → Jarvis připraví koncept, odešle ho Z (Z 25. 11. 2026: „poslední krok budu dělat já“)
   if(e.target.closest(".pm")){ pmOtev[k] = !pmOtev[k]; rozbal[k] = 1; kresli();
     var q = [].filter.call(document.querySelectorAll(".f"),function(x){return x.dataset.k===k})[0];
     if(q && q.querySelector(".pme")) q.querySelector(".pme").focus();
@@ -456,12 +452,12 @@ document.getElementById("firmy").addEventListener("click",function(e){
   else z.v = (z.v===b.dataset.v)?"":b.dataset.v;
   z.t = ted(); z.d = new Date().toDateString(); store[k]=z; rozbal[k] = 1; zmena(k); kresli();
   var po = [].filter.call(document.querySelectorAll(".f"),function(x){return x.dataset.k===k})[0];
-  if(z.v==="ano" && !z.p){   // the five things for the deposit invoice (scénář, 12. 11.): ask while he is still on the line
+  if(z.v==="ano" && !z.p){
     if(po) po.querySelector(".po").focus();
     toast("Zapiš: kam doklad, na koho a IČO, co jinak, otevírací doba, doména");
   } else if(!po && z.v){ toast("Zapsáno: "+JM[z.v]+". Najdeš to ve filtru „"+(z.v==="nezveda"?"K volání":z.v==="termin"?"Znovu":JM[z.v])+"“."); }
 });
-document.getElementById("firmy").addEventListener("input",function(e){   // rozepsaný e-mail přežije překreslení
+document.getElementById("firmy").addEventListener("input",function(e){
   if(e.target.classList.contains("pme")) pmMail[e.target.closest(".f").dataset.k] = e.target.value;
 });
 document.getElementById("firmy").addEventListener("change",function(e){
